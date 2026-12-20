@@ -14,7 +14,7 @@ jobs:
         with:
           gradle-version: 7.5.1
       - name: Unzip source
-        run: unzip -q smeariom-forge-1.19.2-source.zip
+        run: unzip -q "smeariom-forge-1.19.2-source (1).zip"
       - name: Build
         working-directory: smeariom-forge
         run: gradle build --no-daemon
