@@ -15,8 +15,11 @@ jobs:
           gradle-version: 7.5.1
       - name: Unzip source
         run: |
+          ls -la
           mkdir src_unz
-          unzip -qo "aerolite-forge-1.19.2-source (1).zip" -d src_unz
+          unzip -qo "aerolite-forge-v3.zip" -d src_unz
+          ls src_unz/aerolite-forge
+          grep -n "SPAWN_THROTTLE;" src_unz/aerolite-forge/src/main/java/com/aerolite/ServerConfig.java
       - name: Build
         working-directory: src_unz/aerolite-forge
         run: gradle build --no-daemon
