@@ -16,7 +16,7 @@ jobs:
       - name: Unzip source
         run: |
           mkdir src_unz
-          unzip -qo "aerolite-forge-1.19.2-source.zip" -d src_unz
+          unzip -qo "aerolite-forge-1.19.2-source (1).zip" -d src_unz
       - name: Build
         working-directory: src_unz/aerolite-forge
         run: gradle build --no-daemon
