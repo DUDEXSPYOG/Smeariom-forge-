@@ -1,4 +1,4 @@
-name: Build Smeariom Forge 1.19.2
+name: Build Forge 1.19.2
 on:
   workflow_dispatch:
 jobs:
@@ -14,12 +14,13 @@ jobs:
         with:
           gradle-version: 7.5.1
       - name: Unzip source
-        run: unzip -q "smeariom-forge-1.19.2-source (1).zip"
+        run: |
+          mkdir src_unz
+          unzip -qo "aerolite-forge-1.19.2-source.zip" -d src_unz
       - name: Build
-        working-directory: smeariom-forge
+        working-directory: src_unz/aerolite-forge
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: smeariom-forge-1.19.2
-          path: smeariom-forge/build/libs/*.jar
-         
+          name: aerolite-forge-1.19.2
+          path: src_unz/aerolite-forge/build/libs/*.jar
