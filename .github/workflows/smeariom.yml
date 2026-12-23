@@ -17,7 +17,7 @@ jobs:
         run: |
           ls -la
           mkdir src_unz
-          unzip -qo "aerolite-forge-v3.zip" -d src_unz
+          unzip -qo "aerolite-forge-v4.zip" -d src_unz
           ls src_unz/aerolite-forge
           grep -n "SPAWN_THROTTLE;" src_unz/aerolite-forge/src/main/java/com/aerolite/ServerConfig.java
       - name: Build
