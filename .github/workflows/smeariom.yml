@@ -1,4 +1,4 @@
-name: Build Forge 1.19.2
+name: Build Xenon
 on:
   workflow_dispatch:
 jobs:
@@ -9,21 +9,18 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v3
         with:
-          gradle-version: 7.5.1
+          gradle-version: 8.12
       - name: Unzip source
         run: |
-          ls -la
           mkdir src_unz
-          unzip -qo "aerolite-forge-v4.zip" -d src_unz
-          ls src_unz/aerolite-forge
-          grep -n "SPAWN_THROTTLE;" src_unz/aerolite-forge/src/main/java/com/aerolite/ServerConfig.java
+          unzip -qo "xenon-fabric-1.21.1-v2.zip" -d src_unz
       - name: Build
-        working-directory: src_unz/aerolite-forge
+        working-directory: src_unz/xenon-fabric-1.21.1
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: aerolite-forge-1.19.2
-          path: src_unz/aerolite-forge/build/libs/*.jar
+          name: xenon-fabric-1.21.1
+          path: src_unz/xenon-fabric-1.21.1/build/libs/*.jar
